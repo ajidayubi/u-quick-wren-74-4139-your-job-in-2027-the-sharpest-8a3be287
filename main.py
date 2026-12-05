@@ -22,6 +22,9 @@ if not LINE.strip():
     raise SystemExit("line must not be only whitespace")
 if LINE != LINE.strip():
     raise SystemExit("line must not start or end with whitespace")
+# One line only: no newline may hide a second sentence in the file.
+if "\n" in LINE or "\r" in LINE:
+    raise SystemExit("line must be a single line")
 # One sentence only: exactly one terminal period, no other sentence ends.
 if LINE.count(".") != 1 or not LINE.endswith("."):
     raise SystemExit("line must be exactly one sentence")
